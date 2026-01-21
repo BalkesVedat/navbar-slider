@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title></title>
+
+<style>
+/* ================= RESET ================= */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:Arial,sans-serif; background:#111; color:#fff; }
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background:#000;
+    padding:14px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo { font-weight:bold; font-size:20px; }
+
+.menu {
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+.menu li { position:relative; cursor:pointer; }
+.menu a { color:white; text-decoration:none; }
+
+.dropdown {
+    position:absolute;
+    top:120%;
+    left:0;
+    background:#222;
+    display:none;
+    flex-direction:column;
+    min-width:160px;
+}
+.dropdown a { padding:10px; }
+.menu li:hover .dropdown { display:flex; }
+
+.hamburger { display:none; font-size:24px; }
+
+/* ================= SLIDER ================= */
+.slider {
+    max-width:900px;
+    margin:40px auto;
+    overflow:hidden;
+    border-radius:14px;
+    position:relative;
+}
+.slides { display:flex; transition:0.6s ease; }
+.slide { min-width:100%; position:relative; }
+.slide img {
+    width:100%;
+    height:420px;
+    object-fit:cover;
+}
+.caption {
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    background:rgba(0,0,0,0.6);
+    padding:14px;
+    border-radius:6px;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    background:#3498db;
+    border:none;
+    color:white;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.btn.secondary { background:#2ecc71; }
+
+/* ================= CONTENT ================= */
+.section {
+    max-width:900px;
+    margin:60px auto;
+    text-align:center;
+}
+
+/* ================= TOAST ================= */
+.toast-container {
+    position:fixed;
+    top:20px;
+    right:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+.toast {
+    padding:14px 18px;
+    border-radius:6px;
+    animation:slide 0.4s;
+}
+.toast.success { background:#2ecc71; }
+.toast.info { background:#3498db; }
+.toast.error { background:#e74c3c; }
+
+@keyframes slide {
+    from { transform:translateX(120%); }
+    to { transform:translateX(0); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    .menu { 
+        display:none;
+        flex-direction:column;
+        background:#000;
+        position:absolute;
+        top:60px;
+        left:0;
+        width:100%;
+    }
+    .menu.active { display:flex; }
+    .hamburger { display:block; }
+    .menu li:hover .dropdown { display:none; }
+    .menu li.active .dropdown { display:flex; position:static; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">UI</div>
+    <ul class="menu" id="menu">
+        <li><a href="#">Ana Sayfa</a></li>
+        <li>
+            <span>Hizmetler ▾</span>
+            <div class="dropdown">
+                <a onclick="Toast.show('Web Tasarım','info')">Web Tasarım</a>
+                <a onclick="Toast.show('Mobil Uygulama','success')">Mobil</a>
+            </div>
+        </li>
+        <li><a onclick="Toast.show('İletişim','success')">İletişim</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">☰</div>
+</nav>
+
+<!-- ================= SLIDER ================= -->
+<div class="slider" id="slider">
+    <div class="slides" id="slides">
+        <div class="slide">
+            <img src="https://picsum.photos/id/1015/900/420">
+            <div class="caption"><h3>Doğa</h3><p>Huzur</p></div>
+        </div>
+        <div class="slide">
+            <img src="https://picsum.photos/id/1016/900/420">
+            <div class="caption"><h3>Orman</h3><p>Yeşil</p></div>
+        </div>
+        <div class="slide">
+            <img src="https://picsum.photos/id/1018/900/420">
+            <div class="caption"><h3>Deniz</h3><p>Mavi</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<section class="section">
+    <h2>Mini UI Framework</h2>
+    <p>Saf HTML, CSS ve JS ile oluşturuldu.</p><br>
+    <button class="btn" onclick="Toast.show('Başarılı!','success')">Toast Göster</button>
+    <button class="btn secondary" onclick="Toast.show('Bilgi mesajı','info')">Info Toast</button>
+</section>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ================= NAVBAR ================= */
+hamburger.onclick = () => menu.classList.toggle("active");
+
+/* ================= SLIDER COMPONENT ================= */
+const slides = document.getElementById("slides");
+let index = 0;
+setInterval(() => {
+    index = (index + 1) % slides.children.length;
+    slides.style.transform = `translateX(${-index * 100}%)`;
+}, 3500);
+
+/* ================= TOAST COMPONENT ================= */
+const Toast = {
+    show(msg, type="info") {
+        const t = document.createElement("div");
+        t.className = `toast ${type}`;
+        t.innerText = msg;
+        toastContainer.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+};
+</script>
+
+</body>
+</html>

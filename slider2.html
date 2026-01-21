@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Gelişmiş Image Slider</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #222;
+}
+
+/* SLIDER */
+.slider {
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* SLIDES */
+.slides {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+/* FADE EFFECT */
+.slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+}
+
+/* BUTTONS */
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 10;
+}
+
+.btn.prev { left: 10px; }
+.btn.next { right: 10px; }
+
+/* DOTS */
+.dots {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+
+.dot.active {
+    background: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+    .slide img {
+        height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider">
+    <div class="slides" id="slides">
+        <div class="slide"><img src="https://picsum.photos/id/1015/800/400"></div>
+        <div class="slide"><img src="https://picsum.photos/id/1016/800/400"></div>
+        <div class="slide"><img src="https://picsum.photos/id/1018/800/400"></div>
+        <div class="slide"><img src="https://picsum.photos/id/1020/800/400"></div>
+    </div>
+
+    <button class="btn prev">❮</button>
+    <button class="btn next">❯</button>
+
+    <div class="dots" id="dots"></div>
+</div>
+
+<script>
+const slides = document.getElementById("slides");
+const slideCount = slides.children.length;
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+const dotsContainer = document.getElementById("dots");
+
+let index = 0;
+let interval;
+
+/* CREATE DOTS */
+for (let i = 0; i < slideCount; i++) {
+    const dot = document.createElement("div");
+    dot.classList.add("dot");
+    if (i === 0) dot.classList.add("active");
+    dot.addEventListener("click", () => {
+        index = i;
+        updateSlider();
+        resetAutoSlide();
+    });
+    dotsContainer.appendChild(dot);
+}
+
+function updateSlider() {
+    slides.style.transform = `translateX(${-index * 100}%)`;
+    document.querySelectorAll(".dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+    });
+}
+
+function nextSlide() {
+    index = (index + 1) % slideCount;
+    updateSlider();
+}
+
+function prevSlide() {
+    index = (index - 1 + slideCount) % slideCount;
+    updateSlider();
+}
+
+/* AUTO SLIDE */
+function startAutoSlide() {
+    interval = setInterval(nextSlide, 3000);
+}
+
+function resetAutoSlide() {
+    clearInterval(interval);
+    startAutoSlide();
+}
+
+nextBtn.addEventListener("click", () => {
+    nextSlide();
+    resetAutoSlide();
+});
+
+prevBtn.addEventListener("click", () => {
+    prevSlide();
+    resetAutoSlide();
+});
+
+startAutoSlide();
+</script>
+
+</body>
+</html>
